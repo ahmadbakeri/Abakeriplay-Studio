@@ -1,0 +1,473 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* Brand Colors (Gaya Asli Hitam-Merah) */
+    --primary-color-dark: #212121; 
+    --primary-color-light: #424242; 
+    --accent-red: #D32F2F; 
+    --text-light: #eceff1;
+    --text-dark: #212121;
+    --background-section: #f0f0f0; 
+    --card-bg-color: #ffffff;
+    --border-color: #e0e0e0;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-section);
+    color: var(--text-dark);
+    line-height: 1.6;
+    padding-top: 70px;
+}
+
+/* Navigasi */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 5%;
+    background-color: var(--primary-color-dark);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-img {
+    height: 40px;
+    width: auto;
+    display: block;
+    border-radius: 50%;
+}
+
+.studio-name {
+    color: var(--text-light);
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 500;
+    transition: color 0.3s ease;
+    padding: 0.5rem 0;
+}
+
+.nav-links a:hover {
+    color: var(--accent-red);
+}
+
+.burger-menu {
+    display: none;
+    font-size: 1.5rem;
+    color: var(--text-light);
+    cursor: pointer;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 600px;
+    background-color: var(--primary-color-dark);
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 4rem 5%;
+}
+
+.hero-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+    gap: 30px;
+}
+
+.hero-left {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-illustration {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    animation: floating 3s ease-in-out infinite alternate;
+}
+
+.hero-right {
+    flex: 1;
+    text-align: left;
+    animation: fadeInRight 1s ease-out;
+}
+
+.hero-right h1 {
+    font-size: 2.8rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+    color: white;
+    font-weight: 700;
+}
+
+.hero-right .tagline {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+}
+
+.service-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem 0;
+}
+
+.service-list li {
+    font-size: 1rem;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+}
+
+.service-list i {
+    color: var(--accent-red);
+    margin-right: 10px;
+}
+
+.contact-info {
+    margin: 2rem 0;
+}
+
+.contact-info p {
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.contact-info i {
+    color: var(--accent-red);
+}
+
+#tombol-cta {
+    background-color: var(--accent-red);
+    color: white;
+    border: none;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+#tombol-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    background-color: #b71c1c;
+}
+
+/* Section Umum */
+main section {
+    padding: 4rem 5%;
+    text-align: center;
+}
+
+.service-detail-section {
+    padding: 6rem 5%;
+    margin-bottom: 2rem;
+    background-color: var(--card-bg-color);
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+    border-radius: 10px;
+    max-width: 1000px;
+    margin: 2rem auto;
+}
+
+main section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+    color: var(--text-dark);
+}
+
+main section h2::after {
+    content: '';
+    width: 60px;
+    height: 4px;
+    background-color: var(--accent-red);
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+.service-description {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 3rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.package-card {
+    background-color: var(--card-bg-color);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border-radius: 10px;
+    padding: 2rem;
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer; /* Kursor berubah menjadi tangan saat di atas kartu */
+}
+
+.package-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent-red), var(--primary-color-dark));
+    transform: translateX(-100%);
+    transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.package-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.package-card:hover::before {
+    transform: translateX(0);
+}
+
+.package-card h3 {
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+}
+
+.package-card .price {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent-red);
+    margin-bottom: 1rem;
+}
+
+.package-card ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 1.5rem;
+}
+
+.package-card ul li {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 0.8rem;
+    color: #444;
+}
+
+.package-card ul li::before {
+    content: "\f00c";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    color: var(--accent-red);
+    margin-right: 10px;
+    font-size: 0.9rem;
+    margin-top: 3px;
+}
+
+/* Footer */
+footer {
+    background-color: var(--primary-color-dark);
+    color: var(--text-light);
+    text-align: center;
+    padding: 2.5rem 0;
+    margin-top: 4rem;
+}
+
+/* STYLE UNTUK HALAMAN ABOUT US (dari index.html) */
+.about-us-intro {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+    max-width: 600px;
+}
+
+.cta-button {
+    background-color: var(--accent-red);
+    color: white;
+    border: none;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    text-decoration: none;
+    display: inline-block;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    background-color: #b71c1c;
+}
+
+.about-section {
+    background-color: #ffffff;
+    padding: 5rem 5%;
+    max-width: 1000px;
+    margin: 4rem auto;
+    border-radius: 10px;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+}
+
+.about-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: left;
+    color: #333;
+    line-height: 1.8;
+}
+
+.about-content h2 {
+    text-align: center;
+}
+
+/* MODAL CSS (Bisa Dihapus jika tidak digunakan lagi di halaman lain) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(10, 20, 40, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(240, 240, 245, 0.9));
+    padding: 2.5rem 3rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    width: 90%;
+    max-width: 550px;
+    text-align: center;
+    transform: scale(0.9) translateY(-20px);
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), opacity 0.4s ease;
+}
+
+.modal-overlay.active .modal-content {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+/* Animasi */
+.fade-in-section {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in-section.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes fadeInRight { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes floating { 0% { transform: translateY(0px); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0px); } }
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .hero-content { flex-direction: column; text-align: center; gap: 2rem; }
+    .hero-left, .hero-right { flex: none; width: 100%; text-align: center; }
+    .service-list, .contact-info, .service-list li, .contact-info p { justify-content: center; }
+    .packages-grid { grid-template-columns: 1fr; }
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        background-color: var(--primary-color-dark);
+        border-top: 1px solid var(--primary-color-light);
+    }
+    .nav-links.active { display: flex; padding: 1rem 0; }
+    .nav-links li { width: 100%; text-align: center; margin: 0.5rem 0; }
+    .burger-menu { display: block; }
+    main section h2, .about-content h2 { font-size: 2rem; }
+    .hero-illustration { animation: none; }
+}
+
+@media (max-width: 576px) {
+    body { padding-top: 60px; }
+    .navbar { padding: 0.8rem 4%; }
+    .studio-name { font-size: 1rem; }
+    .hero-right h1 { font-size: 2rem; }
+    .hero-right .tagline, .about-us-intro { font-size: 0.9rem; }
+    .cta-button, #tombol-cta { padding: 0.8rem 1.8rem; font-size: 0.9rem; }
+    main section h2, .about-content h2 { font-size: 1.8rem; }
+    .modal-content { padding: 2rem 1.5rem; }
+    .modal-content h2 { font-size: 1.5rem; }
+}
