@@ -21,16 +21,17 @@ if (sections.length > 0) {
     sections.forEach(section => { observer.observe(section); });
 }
 
-// --- LOGIKA UNTUK MODAL & INTEGRASI WA ---
+// --- PENGATURAN DAN FUNGSI UTAMA ---
 
 // Ganti dengan nomor WhatsApp Business Anda
 const waNumber = '6283185226540';
 
-// FUNGSI 1: Membuat setiap kartu paket dapat diklik langsung
+// FUNGSI 1: Membuat setiap kartu paket dapat diklik
 const packageCards = document.querySelectorAll('.package-card');
 if (packageCards.length > 0) {
     packageCards.forEach(card => {
         card.addEventListener('click', function() {
+            // Mengambil nama layanan dari atribut 'data-service' yang baru ditambahkan
             const selectedService = this.getAttribute('data-service');
             if (selectedService) {
                 const message = `Halo Abakeriplay Studio, saya tertarik untuk memesan layanan *${selectedService}*. Mohon informasinya, terima kasih.`;
@@ -66,7 +67,7 @@ function closeModal() {
     }
 }
 
-// Event listener untuk tombol dan area luar untuk menutup modal
+// Event listener untuk menutup modal
 if (modalCloseBtn) {
     modalCloseBtn.addEventListener('click', closeModal);
 }
