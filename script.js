@@ -21,36 +21,75 @@ if (sections.length > 0) {
     sections.forEach(section => { observer.observe(section); });
 }
 
-// ===== LOGIKA BARU: MEMBUAT SETIAP KARTU PAKET DAPAT DI-KLIK =====
+// --- LOGIKA UNTUK MODAL & INTEGRASI WA ---
 
-// Ganti dengan nomor WhatsApp Business Anda.
-// Format: kode negara + nomor (tanpa +, 0, atau spasi).
-const waNumber = '6283185226540'; 
+// Ganti dengan nomor WhatsApp Business Anda
+const waNumber = '6283185226540';
 
-// 1. Pilih semua elemen dengan kelas .package-card
+// FUNGSI 1: Membuat setiap kartu paket dapat diklik langsung
 const packageCards = document.querySelectorAll('.package-card');
-
-// 2. Tambahkan event listener untuk setiap kartu paket
 if (packageCards.length > 0) {
     packageCards.forEach(card => {
         card.addEventListener('click', function() {
-            // Ambil nama layanan dari atribut 'data-service' pada kartu yang diklik
             const selectedService = this.getAttribute('data-service');
-            
-            // Jika atribut 'data-service' ada, lanjutkan
             if (selectedService) {
-                // Buat pesan default untuk WhatsApp
                 const message = `Halo Abakeriplay Studio, saya tertarik untuk memesan layanan *${selectedService}*. Mohon informasinya, terima kasih.`;
-                
-                // Encode pesan agar sesuai format URL
                 const encodedMessage = encodeURIComponent(message);
-                
-                // Buat URL lengkap untuk WhatsApp
                 const waUrl = `https://wa.me/${waNumber}?text=${encodedMessage}`;
-                
-                // Buka URL WhatsApp di tab browser baru
                 window.open(waUrl, '_blank');
             }
         });
     });
 }
+
+// FUNGSI 2: Logika untuk modal dari tombol "Mulai Project Baru"
+const tombolCta = document.getElementById('tombol-cta');
+const modalOverlay = document.getElementById('project-modal');
+const modalCloseBtn = document.querySelector('.modal-close');
+const serviceChoiceBtns = document.querySelectorAll('.service-choice-btn');
+
+// Tampilkan modal saat tombol CTA di-klik
+if (tombolCta && modalOverlay) {
+    tombolCta.addEventListener('click', function() {
+        modalOverlay.style.display = 'flex';
+        setTimeout(() => modalOverlay.classList.add('active'), 10);
+    });
+}
+
+// Fungsi untuk menutup modal
+function closeModal() {
+    if (modalOverlay) {
+        modalOverlay.classList.remove('active');
+        setTimeout(() => {
+            modalOverlay.style.display = 'none';
+        }, 400); // Sesuaikan dengan durasi transisi CSS
+    }
+}
+
+// Event listener untuk tombol dan area luar untuk menutup modal
+if (modalCloseBtn) {
+    modalCloseBtn.addEventListener('click', closeModal);
+}
+if (modalOverlay) {
+    modalOverlay.addEventListener('click', function(event) {
+        if (event.target === modalOverlay) {
+            closeModal();
+        }
+    });
+}
+
+// Arahkan ke WhatsApp saat layanan di dalam MODAL dipilih
+if (serviceChoiceBtns.length > 0) {
+    serviceChoiceBtns.forEach(button => {
+        button.addEventListener('click', function() {
+            const selectedService = this.getAttribute('data-service');
+            const message = `Halo Abakeriplay Studio, saya tertarik untuk memesan layanan *${selectedService}*. Mohon informasinya, terima kasih.`;
+            const encodedMessage = encodeURIComponent(message);
+            const waUrl = `https://wa.me/${waNumber}?text=${encodedMessage}`;
+            
+            window.open(waUrl, '_blank');
+            closeModal();
+        });
+    });
+}
+
